@@ -1,0 +1,53 @@
+name: Update cat contribution graph
+
+on:
+  schedule:
+    # daily at 01:17 UTC (08:17 WIB) — off the hour to avoid the Actions rush
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/cat/**'
+      - '.github/workflows/cat.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Test the route solver and weekday alignment
+        run: |
+          node tools/cat/route.test.mjs
+          node tools/cat/weeks.test.mjs
+
+      - name: Generate the cat SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/cat/generate.mjs --user "${{ github.repository_owner }}" --out assets/cat-contribution.svg
+
+      - name: Validate the SVG
+        run: node tools/cat/validate.mjs assets/cat-contribution.svg
+
+      - name: Commit if the graph changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/cat-contribution.svg
+          if git diff --staged --quiet; then
+            echo "No contribution changes today."
+          else
+            git commit -m "chore: update cat contribution graph"
+            git push
+          fi

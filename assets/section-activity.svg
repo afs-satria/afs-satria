@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="58" viewBox="0 0 880 58" role="img" aria-label="ACTIVITY">
+  <title>ACTIVITY</title>
+  <rect x="9" y="9" width="871" height="49" fill="#111111" />
+  <rect x="0" y="0" width="871" height="49" fill="#FFFDF5" stroke="#111111" stroke-width="4" />
+  <rect x="0" y="0" width="186" height="49" fill="#E64980" stroke="#111111" stroke-width="4" />
+  <text x="30" y="34.5" font-family="ui-sans-serif, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="900" fill="#111111" letter-spacing="0.5">ACTIVITY</text>
+  <g stroke="#111111" stroke-width="3" opacity="0.55">
+    <path d="M 212 24.5 H 841" />
+  </g>
+  <rect x="823" y="15.5" width="18" height="18" fill="#E64980" stroke="#111111" stroke-width="3" />
+</svg>

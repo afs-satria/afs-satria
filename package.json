@@ -1,0 +1,19 @@
+{
+  "name": "afs-satria-profile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Neubrutalism GitHub profile README with a cat that eats the contribution graph",
+  "type": "module",
+  "scripts": {
+    "build:brand": "node tools/brand/make-assets.mjs",
+    "build:cat": "node tools/cat/generate.mjs --demo",
+    "build": "npm run build:brand && npm run build:cat",
+    "test": "node tools/cat/route.test.mjs && node tools/cat/weeks.test.mjs && node tools/cat/e2e.test.mjs",
+    "validate": "node tools/cat/validate.mjs assets/cat-contribution.svg",
+    "check:links": "node tools/cat/check-links.mjs",
+    "frames": "node tools/cat/frames.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

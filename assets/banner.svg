@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="240" viewBox="0 0 880 240" role="img" aria-label="Arief Fandi Satria — building things, breaking things, encrypting things">
+  <title>Arief Fandi Satria</title>
+
+  <!-- hard shadow -->
+  <rect x="9" y="9" width="871" height="231" fill="#111111" />
+
+  <!-- card -->
+  <rect x="0" y="0" width="871" height="231" fill="#FFFDF5" stroke="#111111" stroke-width="4" />
+
+  <!-- decorative colour blocks, clipped to the card -->
+  <g clip-path="url(#cardClip)">
+    <rect x="661" y="0" width="96" height="96" fill="#FFD93D" /><path d="M 661 0 H 757 M 661 0 V 96" stroke="#111111" stroke-width="3" fill="none" />
+    <rect x="757" y="0" width="114" height="96" fill="#4DABF7" /><path d="M 757 0 H 871 M 757 0 V 96" stroke="#111111" stroke-width="3" fill="none" />
+    <rect x="661" y="96" width="210" height="74" fill="#E64980" /><path d="M 661 96 H 871 M 661 96 V 170" stroke="#111111" stroke-width="3" fill="none" />
+    <rect x="661" y="170" width="210" height="70" fill="#51CF66" /><path d="M 661 170 H 871 M 661 170 V 240" stroke="#111111" stroke-width="3" fill="none" />
+  </g>
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="871" height="231" />
+    </clipPath>
+  </defs>
+
+  <!-- name plate -->
+  <rect x="40" y="46" width="452" height="60" fill="#FFD93D" stroke="#111111" stroke-width="4" />
+  <rect x="49" y="55" width="434" height="42" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.35" />
+  <text x="58" y="88" font-family="ui-sans-serif, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-size="38" font-weight="900" fill="#111111" letter-spacing="-0.5">ARIEF FANDI SATRIA</text>
+
+  <!-- handle chip -->
+  <rect x="40" y="118" width="196" height="34" fill="#111111" />
+  <text x="56" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#FFFDF5" letter-spacing="0.5">@afs-satria</text>
+
+  <!-- tagline -->
+  <text x="40" y="186" font-family="ui-sans-serif, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="800" fill="#111111" letter-spacing="0.2">Building things, breaking things, encrypting things.</text>
+
+  <!-- status chip -->
+  <rect x="40" y="200" width="238" height="26" fill="#51CF66" stroke="#111111" stroke-width="2.5" />
+  <circle cx="55" cy="213" r="5" fill="#111111" />
+  <text x="68" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="800" fill="#111111" letter-spacing="0.6">OPEN TO COLLABORATION</text>
+</svg>
