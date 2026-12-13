@@ -90,9 +90,14 @@ async function fetchReal(username) {
   }
   const cal = json.data?.user?.contributionsCollection?.contributionCalendar;
   if (!cal) throw new Error(`No contribution calendar for "${username}"`);
+  if (!Array.isArray(cal.weeks)) {
+    throw new Error(
+      `Contribution calendar for "${username}" has no weeks array. Refusing to overwrite the existing SVG.`,
+    );
+  }
 
   // keep GitHub's own week grouping (first/last week may be partial)
-  return cal.weeks
+  const weeks = cal.weeks
     .filter((w) => Array.isArray(w?.contributionDays))
     .map((w) =>
       w.contributionDays
@@ -100,6 +105,18 @@ async function fetchReal(username) {
         .map((d) => ({ date: d.date, count: Number(d.contributionCount) || 0 })),
     )
     .filter((w) => w.length > 0);
+
+  // Guard: a truncated or rate-limited response must never overwrite a good
+  // graph with a near-empty one. A real calendar is ~53 weeks / ~365 days.
+  const dayCount = weeks.reduce((a, w) => a + w.length, 0);
+  if (weeks.length < 50 || dayCount < 350) {
+    throw new Error(
+      `Suspicious contribution calendar: ${weeks.length} weeks / ${dayCount} days. ` +
+        'Refusing to overwrite the existing SVG.',
+    );
+  }
+
+  return weeks;
 }
 
 function demoWeeks() {

@@ -31,6 +31,7 @@ jobs:
         run: |
           node tools/cat/route.test.mjs
           node tools/cat/weeks.test.mjs
+          node tools/cat/guard.test.mjs
 
       - name: Generate the cat SVG
         env:
@@ -38,7 +39,15 @@ jobs:
         run: node tools/cat/generate.mjs --user "${{ github.repository_owner }}" --out assets/cat-contribution.svg
 
       - name: Validate the SVG
-        run: node tools/cat/validate.mjs assets/cat-contribution.svg
+        run: |
+          node tools/cat/validate.mjs assets/cat-contribution.svg
+          # a real graph is ~120 KB; anything tiny means something went wrong
+          size=$(stat -c%s assets/cat-contribution.svg)
+          echo "SVG size: $size bytes"
+          if [ "$size" -lt 50000 ]; then
+            echo "::error::Generated SVG is suspiciously small ($size bytes) - refusing to commit"
+            exit 1
+          fi
 
       - name: Commit if the graph changed
         run: |
