@@ -63,7 +63,7 @@ yet.
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=afs-satria&show_icons=true&hide_border=false&border_color=111111&border_radius=0&bg_color=FFFDF5&title_color=111111&text_color=111111&icon_color=E64980&count_private=true&card_width=437" alt="GitHub stats" width="437" />
+<img src="https://github-readme-stats.vercel.app/api?username=afs-satria&show_icons=true&hide_border=false&border_color=111111&border_radius=0&bg_color=FFFDF5&title_color=111111&text_color=111111&icon_color=E64980&count_private=true&card_width=437&ring_color=FFD93D" alt="GitHub stats" width="437" />
 
 <br />
 
