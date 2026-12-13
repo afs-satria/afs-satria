@@ -79,9 +79,9 @@ function banner() {
   <text x="40" y="186" ${FONT} font-size="17" font-weight="800" fill="${INK}" letter-spacing="0.2">Building things, breaking things, encrypting things.</text>
 
   <!-- status chip -->
-  <rect x="40" y="200" width="238" height="26" fill="#51CF66" stroke="${INK}" stroke-width="2.5" />
+  <rect x="40" y="200" width="196" height="26" fill="#51CF66" stroke="${INK}" stroke-width="2.5" />
   <circle cx="55" cy="213" r="5" fill="${INK}" />
-  <text x="68" y="218" ${MONO} font-size="13" font-weight="800" fill="${INK}" letter-spacing="0.6">OPEN TO COLLABORATION</text>
+  <text x="68" y="218" ${MONO} font-size="13" font-weight="800" fill="${INK}" letter-spacing="0.6">CRYPTO · SECURITY</text>
 </svg>
 `;
 }
