@@ -1,0 +1,10 @@
+# Normalise line endings so the generated SVG is byte-identical between the
+# Windows working tree and the Linux CI runner. Without this, git's autocrlf
+# can make the daily Action see a diff even when nothing changed.
+* text=auto eol=lf
+
+*.svg text eol=lf
+*.mjs text eol=lf
+*.yml text eol=lf
+*.md  text eol=lf
+*.json text eol=lf
