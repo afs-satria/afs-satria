@@ -36,8 +36,8 @@ sharpening my skills through various projects and new challenges.
 
 ![Informatics Engineering](https://img.shields.io/badge/Informatics%20Engineering-FFD93D?style=for-the-badge&logoColor=111111)
 ![Problem Solving](https://img.shields.io/badge/Problem%20Solving-4DABF7?style=for-the-badge&logoColor=111111)
-![Continuous Learning](https://img.shields.io/badge/Continuous%20Learning-E64980?style=for-the-badge&logoColor=111111)
-![Teamwork](https://img.shields.io/badge/Teamwork-51CF66?style=for-the-badge&logoColor=111111)
+![Teamwork](https://img.shields.io/badge/Teamwork-E64980?style=for-the-badge&logoColor=111111)
+![Adaptability](https://img.shields.io/badge/Adaptability-51CF66?style=for-the-badge&logoColor=111111)
 
 </div>
 
