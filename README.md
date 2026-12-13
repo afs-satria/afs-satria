@@ -12,14 +12,10 @@
   <img src="./assets/section-about.svg" alt="About" width="880" />
 </div>
 
-Hi, I'm **Arief** — a computer science student who likes the parts of computing
-where things are either **provably correct** or **provably broken**. Most of my
-curiosity lands in cryptography, security, and the low-level plumbing that
-people usually skip.
-
-I learn by building the thing from scratch instead of importing it. If a
-concept can't be explained with a small program, I probably don't understand it
-yet.
+Hi, I'm **Satria** — an Informatics Engineering student with a strong curiosity to
+keep learning and exploring new things. For me, the world of technology is
+constantly evolving, and I am passionate about broadening my horizons and
+sharpening my skills through various projects and new challenges.
 
 <br />
 
@@ -38,10 +34,10 @@ yet.
 
 <div align="center">
 
-![Cryptography](https://img.shields.io/badge/Cryptography-FFD93D?style=for-the-badge&logoColor=111111)
-![Block Cipher](https://img.shields.io/badge/Block%20Cipher-4DABF7?style=for-the-badge&logoColor=111111)
-![Feistel Network](https://img.shields.io/badge/Feistel%20Network-E64980?style=for-the-badge&logoColor=111111)
-![ECB · CBC · CTR](https://img.shields.io/badge/ECB%20%C2%B7%20CBC%20%C2%B7%20CTR-51CF66?style=for-the-badge&logoColor=111111)
+![Informatics Engineering](https://img.shields.io/badge/Informatics%20Engineering-FFD93D?style=for-the-badge&logoColor=111111)
+![Problem Solving](https://img.shields.io/badge/Problem%20Solving-4DABF7?style=for-the-badge&logoColor=111111)
+![Continuous Learning](https://img.shields.io/badge/Continuous%20Learning-E64980?style=for-the-badge&logoColor=111111)
+![Teamwork](https://img.shields.io/badge/Teamwork-51CF66?style=for-the-badge&logoColor=111111)
 
 </div>
 
@@ -87,11 +83,11 @@ yet.
 
 ### 🔐 Enkripsi-Block-Cipher
 
-A 16-bit Feistel network toy cipher written from scratch in **Python** —
-key schedule, S-box, PKCS#7 padding, and the **ECB / CBC / CTR** modes of
-operation, plus unit tests. A group assignment for my cryptography course.
+A **group assignment** for my cryptography course — a simple 16-bit toy cipher
+(4-round Feistel network) in **Python**, with the ECB, CBC, and CTR modes of
+operation. Built to learn how the concepts work, not for real-world use.
 
-`Python` · `Cryptography` · `Feistel` · `ECB/CBC/CTR`
+`Python` · `Coursework` · `Learning Exercise`
 
 [**→ View repository**](https://github.com/afs-satria/Enkripsi-Block-Cipher)
 

@@ -47,7 +47,7 @@ function banner() {
     )
     .join('\n    ');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Arief Fandi Satria — building things, breaking things, encrypting things">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Arief Fandi Satria — learning, building, and growing through technology">
   <title>Arief Fandi Satria</title>
 
   <!-- hard shadow -->
@@ -76,12 +76,12 @@ function banner() {
   <text x="56" y="141" ${MONO} font-size="17" font-weight="700" fill="${PAPER}" letter-spacing="0.5">@afs-satria</text>
 
   <!-- tagline -->
-  <text x="40" y="186" ${FONT} font-size="17" font-weight="800" fill="${INK}" letter-spacing="0.2">Building things, breaking things, encrypting things.</text>
+  <text x="40" y="186" ${FONT} font-size="17" font-weight="800" fill="${INK}" letter-spacing="0.2">Learning, building, and growing through technology.</text>
 
   <!-- status chip -->
-  <rect x="40" y="200" width="196" height="26" fill="#51CF66" stroke="${INK}" stroke-width="2.5" />
+  <rect x="40" y="200" width="182" height="26" fill="#51CF66" stroke="${INK}" stroke-width="2.5" />
   <circle cx="55" cy="213" r="5" fill="${INK}" />
-  <text x="68" y="218" ${MONO} font-size="13" font-weight="800" fill="${INK}" letter-spacing="0.6">CRYPTO · SECURITY</text>
+  <text x="68" y="218" ${MONO} font-size="13" font-weight="800" fill="${INK}" letter-spacing="0.6">INFORMATICS · CS</text>
 </svg>
 `;
 }
