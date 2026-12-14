@@ -36,16 +36,20 @@ function banner() {
   // ease-in-out easing shared by the smooth loops
   const EASE = 'calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"';
 
-  // decorative blocks, flat colours only
+  // decorative blocks: flat fills that gently pulse in a staggered wave.
+  // The pulse only shifts colour, never geometry, so the black grid below
+  // stays perfectly still and no tile can bleed past its own border.
   const blocks = [
-    { x: cw - 210, y: 0, w: 96, h: 96, fill: '#FFD93D' },
-    { x: cw - 114, y: 0, w: 114, h: 96, fill: '#4DABF7' },
-    { x: cw - 210, y: 96, w: 210, h: 74, fill: '#E64980' },
-    { x: cw - 210, y: 170, w: 210, h: 70, fill: '#51CF66' },
+    { x: cw - 210, y: 0, w: 96, h: 96, fill: '#FFD93D', tint: '#FFE783', begin: '-3.6s' },
+    { x: cw - 114, y: 0, w: 114, h: 96, fill: '#4DABF7', tint: '#91CAF6', begin: '-2.4s' },
+    { x: cw - 210, y: 96, w: 210, h: 74, fill: '#E64980', tint: '#F08DAC', begin: '-1.2s' },
+    { x: cw - 210, y: 170, w: 210, h: 70, fill: '#51CF66', tint: '#93E09C', begin: '0s' },
   ]
     .map(
       (b) =>
-        `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="${b.fill}" />` +
+        `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="${b.fill}">` +
+        `<animate attributeName="fill" values="${b.fill};${b.tint};${b.fill}" keyTimes="0;0.5;1" dur="6s" begin="${b.begin}" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" />` +
+        `</rect>` +
         `<path d="M ${b.x} ${b.y} H ${b.x + b.w} M ${b.x} ${b.y} V ${b.y + b.h}" stroke="${INK}" stroke-width="3" fill="none" />`,
     )
     .join('\n    ');
