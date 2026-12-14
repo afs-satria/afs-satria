@@ -117,6 +117,7 @@ daily on GitHub Actions.
 <div align="center">
 
 [![Email](https://img.shields.io/badge/Email-111111?style=for-the-badge&logo=gmail&logoColor=FFD93D)](mailto:arieffandisatria2302@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-111111?style=for-the-badge&logo=linkedin&logoColor=4DABF7)](https://www.linkedin.com/in/arief-fandi-satria-5a9a10288)
 [![GitHub](https://img.shields.io/badge/GitHub-111111?style=for-the-badge&logo=github&logoColor=FFFDF5)](https://github.com/afs-satria)
 [![Repository](https://img.shields.io/badge/Repositories-111111?style=for-the-badge&logo=gitbook&logoColor=4DABF7)](https://github.com/afs-satria?tab=repositories)
 
