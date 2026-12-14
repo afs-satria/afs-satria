@@ -27,6 +27,23 @@ tools/
 node tools/brand/make-assets.mjs
 ```
 
+## How the banner animation works
+
+`banner.svg` is hand-generated but stays still on the page only if you look at
+one frame — it carries five SMIL loops, all CSS/JS-free, so they run inside
+GitHub's `<img>` sandbox just like the cat.
+
+| Loop | Element | Effect |
+| --- | --- | --- |
+| shadow breathe | hard-shadow rect | offset eases 9 → 13 px and back (7 s) |
+| marching border | name-plate inner dashed rect | `stroke-dashoffset` 0 → −18 (1.6 s) |
+| plate float | name-plate group | `animateTransform` translate 0 → −3 px (4.5 s) |
+| terminal caret | rect after `@afs-satria` | discrete opacity blink (1.1 s) |
+| live pulse | ring behind the status dot | `r` 5 → 12 px + opacity fade (1.9 s) |
+
+The smooth loops use shared spline easing (`0.42 0 0.58 1`); the caret blinks
+with `calcMode="discrete"` so it snaps on/off instead of fading.
+
 ## Rebuilding the cat graph
 
 ```bash

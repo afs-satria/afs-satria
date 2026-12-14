@@ -33,6 +33,9 @@ function banner() {
   const cw = W - SHADOW;
   const ch = H - SHADOW;
 
+  // ease-in-out easing shared by the smooth loops
+  const EASE = 'calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"';
+
   // decorative blocks, flat colours only
   const blocks = [
     { x: cw - 210, y: 0, w: 96, h: 96, fill: '#FFD93D' },
@@ -50,8 +53,17 @@ function banner() {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Arief Fandi Satria — learning, building, and growing through technology">
   <title>Arief Fandi Satria</title>
 
-  <!-- hard shadow -->
-  <rect x="${SHADOW}" y="${SHADOW}" width="${cw}" height="${ch}" fill="${INK}" />
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="${cw}" height="${ch}" />
+    </clipPath>
+  </defs>
+
+  <!-- hard shadow, breathing slowly -->
+  <rect x="${SHADOW}" y="${SHADOW}" width="${cw}" height="${ch}" fill="${INK}">
+    <animate attributeName="x" values="${SHADOW};${SHADOW + 4};${SHADOW}" keyTimes="0;0.5;1" dur="7s" repeatCount="indefinite" ${EASE} />
+    <animate attributeName="y" values="${SHADOW};${SHADOW + 4};${SHADOW}" keyTimes="0;0.5;1" dur="7s" repeatCount="indefinite" ${EASE} />
+  </rect>
 
   <!-- card -->
   <rect x="0" y="0" width="${cw}" height="${ch}" fill="${PAPER}" stroke="${INK}" stroke-width="${BORDER}" />
@@ -60,26 +72,33 @@ function banner() {
   <g clip-path="url(#cardClip)">
     ${blocks}
   </g>
-  <defs>
-    <clipPath id="cardClip">
-      <rect x="0" y="0" width="${cw}" height="${ch}" />
-    </clipPath>
-  </defs>
 
-  <!-- name plate -->
-  <rect x="40" y="46" width="452" height="60" fill="#FFD93D" stroke="${INK}" stroke-width="4" />
-  <rect x="49" y="55" width="434" height="42" fill="none" stroke="${INK}" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.35" />
-  <text x="58" y="88" ${FONT} font-size="38" font-weight="900" fill="${INK}" letter-spacing="-0.5">ARIEF FANDI SATRIA</text>
+  <!-- name plate: floats gently, dashed border marches like a marquee -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -3; 0 0" keyTimes="0;0.5;1" dur="4.5s" repeatCount="indefinite" ${EASE} />
+    <rect x="40" y="46" width="452" height="60" fill="#FFD93D" stroke="${INK}" stroke-width="4" />
+    <rect x="49" y="55" width="434" height="42" fill="none" stroke="${INK}" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.35">
+      <animate attributeName="stroke-dashoffset" values="0;-18" dur="1.6s" repeatCount="indefinite" />
+    </rect>
+    <text x="58" y="88" ${FONT} font-size="38" font-weight="900" fill="${INK}" letter-spacing="-0.5">ARIEF FANDI SATRIA</text>
+  </g>
 
-  <!-- handle chip -->
+  <!-- handle chip with a blinking terminal caret -->
   <rect x="40" y="118" width="196" height="34" fill="${INK}" />
   <text x="56" y="141" ${MONO} font-size="17" font-weight="700" fill="${PAPER}" letter-spacing="0.5">@afs-satria</text>
+  <rect x="178" y="126" width="9" height="20" fill="${PAPER}">
+    <animate attributeName="opacity" values="1;0;1" keyTimes="0;0.5;1" dur="1.1s" repeatCount="indefinite" calcMode="discrete" />
+  </rect>
 
   <!-- tagline -->
   <text x="40" y="186" ${FONT} font-size="17" font-weight="800" fill="${INK}" letter-spacing="0.2">Learning, building, and growing through technology.</text>
 
-  <!-- status chip -->
+  <!-- status chip with a live pulse -->
   <rect x="40" y="200" width="182" height="26" fill="#51CF66" stroke="${INK}" stroke-width="2.5" />
+  <circle cx="55" cy="213" r="5" fill="none" stroke="${INK}" stroke-width="2" opacity="0">
+    <animate attributeName="r" values="5;12;12" keyTimes="0;0.6;1" dur="1.9s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0.55;0;0" keyTimes="0;0.6;1" dur="1.9s" repeatCount="indefinite" />
+  </circle>
   <circle cx="55" cy="213" r="5" fill="${INK}" />
   <text x="68" y="218" ${MONO} font-size="13" font-weight="800" fill="${INK}" letter-spacing="0.6">INFORMATICS · CS</text>
 </svg>
