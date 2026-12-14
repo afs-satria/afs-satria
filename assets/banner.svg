@@ -5,6 +5,9 @@
     <clipPath id="cardClip">
       <rect x="0" y="0" width="871" height="231" />
     </clipPath>
+    <clipPath id="panelClip">
+      <rect x="661" y="0" width="210" height="240" />
+    </clipPath>
   </defs>
 
   <!-- hard shadow, breathing slowly -->
@@ -18,10 +21,41 @@
 
   <!-- decorative colour blocks, clipped to the card -->
   <g clip-path="url(#cardClip)">
-    <rect x="661" y="0" width="96" height="96" fill="#FFD93D"><animate attributeName="fill" values="#FFD93D;#FFE783;#FFD93D" keyTimes="0;0.5;1" dur="6s" begin="-3.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" /></rect><path d="M 661 0 H 757 M 661 0 V 96" stroke="#111111" stroke-width="3" fill="none" />
-    <rect x="757" y="0" width="114" height="96" fill="#4DABF7"><animate attributeName="fill" values="#4DABF7;#91CAF6;#4DABF7" keyTimes="0;0.5;1" dur="6s" begin="-2.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" /></rect><path d="M 757 0 H 871 M 757 0 V 96" stroke="#111111" stroke-width="3" fill="none" />
-    <rect x="661" y="96" width="210" height="74" fill="#E64980"><animate attributeName="fill" values="#E64980;#F08DAC;#E64980" keyTimes="0;0.5;1" dur="6s" begin="-1.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" /></rect><path d="M 661 96 H 871 M 661 96 V 170" stroke="#111111" stroke-width="3" fill="none" />
-    <rect x="661" y="170" width="210" height="70" fill="#51CF66"><animate attributeName="fill" values="#51CF66;#93E09C;#51CF66" keyTimes="0;0.5;1" dur="6s" begin="0s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" /></rect><path d="M 661 170 H 871 M 661 170 V 240" stroke="#111111" stroke-width="3" fill="none" />
+    <rect x="661" y="0" width="96" height="96" fill="#FFD93D"><animate attributeName="fill" values="#FFD93D;#FFD93D;#4DABF7;#4DABF7;#E64980;#E64980;#51CF66;#51CF66;#FFD93D" keyTimes="0;0.2;0.25;0.45;0.5;0.7;0.75;0.95;1" dur="16s" begin="0s" repeatCount="indefinite" /></rect><path d="M 661 0 H 757 M 661 0 V 96" stroke="#111111" stroke-width="3" fill="none" />
+    <rect x="757" y="0" width="114" height="96" fill="#4DABF7"><animate attributeName="fill" values="#FFD93D;#FFD93D;#4DABF7;#4DABF7;#E64980;#E64980;#51CF66;#51CF66;#FFD93D" keyTimes="0;0.2;0.25;0.45;0.5;0.7;0.75;0.95;1" dur="16s" begin="-4s" repeatCount="indefinite" /></rect><path d="M 757 0 H 871 M 757 0 V 96" stroke="#111111" stroke-width="3" fill="none" />
+    <rect x="661" y="96" width="210" height="74" fill="#E64980"><animate attributeName="fill" values="#FFD93D;#FFD93D;#4DABF7;#4DABF7;#E64980;#E64980;#51CF66;#51CF66;#FFD93D" keyTimes="0;0.2;0.25;0.45;0.5;0.7;0.75;0.95;1" dur="16s" begin="-8s" repeatCount="indefinite" /></rect><path d="M 661 96 H 871 M 661 96 V 170" stroke="#111111" stroke-width="3" fill="none" />
+    <rect x="661" y="170" width="210" height="70" fill="#51CF66"><animate attributeName="fill" values="#FFD93D;#FFD93D;#4DABF7;#4DABF7;#E64980;#E64980;#51CF66;#51CF66;#FFD93D" keyTimes="0;0.2;0.25;0.45;0.5;0.7;0.75;0.95;1" dur="16s" begin="-12s" repeatCount="indefinite" /></rect><path d="M 661 170 H 871 M 661 170 V 240" stroke="#111111" stroke-width="3" fill="none" />
+    <!-- marching hazard tape over the tiles, clipped to the panel -->
+    <g clip-path="url(#panelClip)" stroke="#111111" stroke-width="3" stroke-opacity="0.1" fill="none">
+      <g>
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="-20 0" dur="1.8s" repeatCount="indefinite" />
+        <path d="M 421 0 L 181 240" />
+        <path d="M 441 0 L 201 240" />
+        <path d="M 461 0 L 221 240" />
+        <path d="M 481 0 L 241 240" />
+        <path d="M 501 0 L 261 240" />
+        <path d="M 521 0 L 281 240" />
+        <path d="M 541 0 L 301 240" />
+        <path d="M 561 0 L 321 240" />
+        <path d="M 581 0 L 341 240" />
+        <path d="M 601 0 L 361 240" />
+        <path d="M 621 0 L 381 240" />
+        <path d="M 641 0 L 401 240" />
+        <path d="M 661 0 L 421 240" />
+        <path d="M 681 0 L 441 240" />
+        <path d="M 701 0 L 461 240" />
+        <path d="M 721 0 L 481 240" />
+        <path d="M 741 0 L 501 240" />
+        <path d="M 761 0 L 521 240" />
+        <path d="M 781 0 L 541 240" />
+        <path d="M 801 0 L 561 240" />
+        <path d="M 821 0 L 581 240" />
+        <path d="M 841 0 L 601 240" />
+        <path d="M 861 0 L 621 240" />
+        <path d="M 881 0 L 641 240" />
+        <path d="M 901 0 L 661 240" />
+      </g>
+    </g>
   </g>
 
   <!-- name plate: floats gently, dashed border marches like a marquee -->

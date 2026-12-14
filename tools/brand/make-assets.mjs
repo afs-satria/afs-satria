@@ -36,23 +36,50 @@ function banner() {
   // ease-in-out easing shared by the smooth loops
   const EASE = 'calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"';
 
-  // decorative blocks: flat fills that gently pulse in a staggered wave.
-  // The pulse only shifts colour, never geometry, so the black grid below
-  // stays perfectly still and no tile can bleed past its own border.
+  // palette the decorative tiles rotate through
+  const PALETTE = ['#FFD93D', '#4DABF7', '#E64980', '#51CF66'];
+
+  // Each tile eases through the palette — it holds a shade, then blends to the
+  // next. Only the fill changes, never geometry, so the black grid never moves
+  // and no colour can bleed past a tile border.
+  const cycle = (begin) => {
+    const vals = [];
+    const times = [];
+    PALETTE.forEach((c, i) => {
+      const t0 = i * 0.25;
+      vals.push(c, c);
+      times.push(t0, t0 + 0.2); // 0.20 hold, 0.05 blend
+    });
+    vals.push(PALETTE[0]);
+    times.push(1);
+    return `<animate attributeName="fill" values="${vals.join(';')}" keyTimes="${times.join(';')}" dur="16s" begin="${begin}" repeatCount="indefinite" />`;
+  };
+
   const blocks = [
-    { x: cw - 210, y: 0, w: 96, h: 96, fill: '#FFD93D', tint: '#FFE783', begin: '-3.6s' },
-    { x: cw - 114, y: 0, w: 114, h: 96, fill: '#4DABF7', tint: '#91CAF6', begin: '-2.4s' },
-    { x: cw - 210, y: 96, w: 210, h: 74, fill: '#E64980', tint: '#F08DAC', begin: '-1.2s' },
-    { x: cw - 210, y: 170, w: 210, h: 70, fill: '#51CF66', tint: '#93E09C', begin: '0s' },
+    { x: cw - 210, y: 0, w: 96, h: 96, start: 0, begin: '0s' },
+    { x: cw - 114, y: 0, w: 114, h: 96, start: 1, begin: '-4s' },
+    { x: cw - 210, y: 96, w: 210, h: 74, start: 2, begin: '-8s' },
+    { x: cw - 210, y: 170, w: 210, h: 70, start: 3, begin: '-12s' },
   ]
     .map(
       (b) =>
-        `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="${b.fill}">` +
-        `<animate attributeName="fill" values="${b.fill};${b.tint};${b.fill}" keyTimes="0;0.5;1" dur="6s" begin="${b.begin}" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" />` +
+        `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="${PALETTE[b.start]}">` +
+        `${cycle(b.begin)}` +
         `</rect>` +
         `<path d="M ${b.x} ${b.y} H ${b.x + b.w} M ${b.x} ${b.y} V ${b.y + b.h}" stroke="${INK}" stroke-width="3" fill="none" />`,
     )
     .join('\n    ');
+
+  // marching diagonal "hazard tape": parallel 45° lines clipped to the panel,
+  // sliding sideways by exactly one spacing so the loop is seamless
+  const panelX = cw - 210;
+  const panelW = 210;
+  const panelH = H;
+  const STEP = 20;
+  const hatch = Array.from({ length: Math.ceil((panelW + panelH) / STEP) + 2 }, (_, i) => {
+    const x = panelX - panelH + i * STEP;
+    return `<path d="M ${x} 0 L ${x - panelH} ${panelH}" />`;
+  }).join('\n        ');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Arief Fandi Satria — learning, building, and growing through technology">
   <title>Arief Fandi Satria</title>
@@ -60,6 +87,9 @@ function banner() {
   <defs>
     <clipPath id="cardClip">
       <rect x="0" y="0" width="${cw}" height="${ch}" />
+    </clipPath>
+    <clipPath id="panelClip">
+      <rect x="${panelX}" y="0" width="${panelW}" height="${panelH}" />
     </clipPath>
   </defs>
 
@@ -75,6 +105,13 @@ function banner() {
   <!-- decorative colour blocks, clipped to the card -->
   <g clip-path="url(#cardClip)">
     ${blocks}
+    <!-- marching hazard tape over the tiles, clipped to the panel -->
+    <g clip-path="url(#panelClip)" stroke="${INK}" stroke-width="3" stroke-opacity="0.1" fill="none">
+      <g>
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="-${STEP} 0" dur="1.8s" repeatCount="indefinite" />
+        ${hatch}
+      </g>
+    </g>
   </g>
 
   <!-- name plate: floats gently, dashed border marches like a marquee -->

@@ -40,10 +40,12 @@ GitHub's `<img>` sandbox just like the cat.
 | plate float | name-plate group | `animateTransform` translate 0 → −3 px (4.5 s) |
 | terminal caret | rect after `@afs-satria` | discrete opacity blink (1.1 s) |
 | live pulse | ring behind the status dot | `r` 5 → 12 px + opacity fade (1.9 s) |
-| tile pulse | decorative colour tiles | `fill` eases to a lighter tint and back, staggered 1.2 s (6 s) |
+| tile colour cycle | decorative colour tiles | `fill` eases through the palette, staggered (16 s) |
+| hazard tape | diagonal lines over the tiles | 45° lines slide one spacing, seamless (1.8 s) |
 
-The tile pulse only animates colour, never geometry, so the black grid around
-the tiles stays perfectly still and no fill can bleed past its border.
+Both tile effects only animate colour / a clipped overlay, never geometry, so
+the black grid around the tiles stays perfectly still and no fill can bleed
+past a border.
 
 The smooth loops use shared spline easing (`0.42 0 0.58 1`); the caret blinks
 with `calcMode="discrete"` so it snaps on/off instead of fading.
