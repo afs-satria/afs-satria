@@ -17,6 +17,8 @@ keep learning and exploring new things. For me, the world of technology is
 constantly evolving, and I am passionate about broadening my horizons and
 sharpening my skills through various projects and new challenges.
 
+**Portfolio:** [afs-satria.github.io/Portofolio](https://afs-satria.github.io/Portofolio/) — projects, experience, certifications, and CV ([ID](https://afs-satria.github.io/Portofolio/assets/CV-Arief-Fandi-Satria.pdf) · [EN](https://afs-satria.github.io/Portofolio/assets/CV-Arief-Fandi-Satria-EN.pdf))
+
 <br />
 
 <div align="center">
@@ -106,6 +108,35 @@ daily on GitHub Actions.
 
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🔐 Vigenère-36
+
+A **group capstone** for my cryptography course — the classic Vigenère cipher
+extended from 26 letters to **36 symbols** (A–Z, 0–9) with modulus 36, so digits
+are encrypted too. Python implementation with 6 test cases and 5,000 randomized
+tests, plus a report, 16 slides, and an interactive Slide + Script page.
+
+`Python` · `Cryptography` · `Speaker` · `Coursework`
+
+[**→ View repository**](https://github.com/afs-satria/Tugas-Besar-Kriptografi) · [**→ Slides**](https://afs-satria.github.io/Tugas-Besar-Kriptografi/Slide_Naskah.html)
+
+</td>
+<td width="50%" valign="top">
+
+### 🌐 Personal Portfolio
+
+My bilingual (ID/EN) Neubrutalist portfolio — plain HTML, CSS, and JavaScript
+with no build step. Dark mode, accessibility, a Canvas 2D background, and
+automatic deployment to GitHub Pages via GitHub Actions.
+
+`HTML` · `CSS` · `JavaScript` · `GitHub Actions`
+
+[**→ Visit site**](https://afs-satria.github.io/Portofolio/) · [**→ View source**](https://github.com/afs-satria/Portofolio)
+
+</td>
+</tr>
 </table>
 
 <br />
@@ -117,6 +148,7 @@ daily on GitHub Actions.
 <div align="center">
 
 [![Email](https://img.shields.io/badge/Email-111111?style=for-the-badge&logo=gmail&logoColor=FFD93D)](mailto:arieffandisatria2302@gmail.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-FFD93D?style=for-the-badge&logo=githubpages&logoColor=111111)](https://afs-satria.github.io/Portofolio/)
 [![LinkedIn](./assets/badge-linkedin.svg)](https://www.linkedin.com/in/arief-fandi-satria-5a9a10288)
 [![GitHub](https://img.shields.io/badge/GitHub-111111?style=for-the-badge&logo=github&logoColor=FFFDF5)](https://github.com/afs-satria)
 [![Repository](https://img.shields.io/badge/Repositories-111111?style=for-the-badge&logo=gitbook&logoColor=4DABF7)](https://github.com/afs-satria?tab=repositories)
