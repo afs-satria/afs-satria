@@ -151,9 +151,6 @@ automatic deployment to GitHub Pages via GitHub Actions.
 [![LinkedIn](./assets/badge-linkedin.svg)](https://www.linkedin.com/in/arief-fandi-satria-5a9a10288)
 [![GitHub](https://img.shields.io/badge/GitHub-111111?style=for-the-badge&logo=github&logoColor=FFFDF5)](https://github.com/afs-satria)
 [![Repository](https://img.shields.io/badge/Repositories-111111?style=for-the-badge&logo=gitbook&logoColor=4DABF7)](https://github.com/afs-satria?tab=repositories)
-
-<br />
-
 [![Portfolio](https://img.shields.io/badge/Portfolio-FFD93D?style=for-the-badge&logo=githubpages&logoColor=111111)](https://afs-satria.github.io/Portofolio/)
 
 </div>
